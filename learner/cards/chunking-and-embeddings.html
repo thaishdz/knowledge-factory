@@ -27,6 +27,16 @@ html, body { margin: 0; background: var(--ivory); color: var(--slate); }
 body { font-family: var(--sans); line-height: 1.55; }
 .wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
 
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.langs { display: inline-flex; border: 1.5px solid var(--g300); border-radius: 999px; overflow: hidden; background: var(--paper); }
+.langs button {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .1em; padding: 5px 12px;
+  border: none; border-radius: 0; background: transparent; color: var(--g500);
+}
+.langs button:hover { color: var(--slate); }
+.langs button[aria-pressed="true"] { background: var(--slate); color: var(--ivory); }
+.langs button:focus-visible { outline: 2px solid var(--clay); outline-offset: -2px; }
+
 .label {
   font-family: var(--mono); font-size: 12px; letter-spacing: .14em;
   text-transform: uppercase; color: var(--g500);
@@ -123,9 +133,15 @@ button.ghost:hover { color: var(--slate); border-color: var(--g300); }
 </head>
 <body>
 <div class="wrap">
-  <div class="label">Quiz · Chunking and embeddings</div>
-  <h1>Practice: <em>chunking and embeddings</em></h1>
-  <p class="lede">How documents are split and how meaning becomes numbers. Answer first, then reveal and grade yourself honestly.</p>
+  <div class="topbar">
+    <div class="label" data-i18n="label">Quiz · Chunking and embeddings</div>
+    <div class="langs" role="group" aria-label="Language / Idioma">
+      <button type="button" data-lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang="en" aria-pressed="true">EN</button>
+    </div>
+  </div>
+  <h1 data-i18n-html="title">Practice: <em>chunking and embeddings</em></h1>
+  <p class="lede" data-i18n="lede">How documents are split and how meaning becomes numbers. Answer first, then reveal and grade yourself honestly.</p>
 
   <div id="quiz">
     <div class="progress">
@@ -137,23 +153,23 @@ button.ghost:hover { color: var(--slate); border-color: var(--g300); }
 
   <div id="done" class="hidden">
     <div class="card">
-      <div class="meta"><span class="type">Done</span><span class="hint" id="doneCount"></span></div>
-      <p class="q">That's the last card.</p>
+      <div class="meta"><span class="type" data-i18n="done">Done</span><span class="hint" id="doneCount"></span></div>
+      <p class="q" data-i18n="last">That's the last card.</p>
       <ul class="summary" id="summary"></ul>
       <div class="actions">
-        <button class="primary" id="copyBtn">Copy results</button>
+        <button class="primary" id="copyBtn" data-i18n="copy">Copy results</button>
       </div>
-      <p class="remind">Paste the results in the <strong>Claude Code chat</strong>, or the mentor learns nothing from this session.</p>
-      <div class="copied hidden" id="copied">Copied to clipboard.</div>
+      <p class="remind" data-i18n-html="remind">Paste the results in the <strong>Claude Code chat</strong>, or the mentor learns nothing from this session.</p>
+      <div class="copied hidden" id="copied" data-i18n="copied">Copied to clipboard.</div>
       <div id="fallback">
-        <p class="hint">The clipboard isn't available here. Copy this text by hand:</p>
+        <p class="hint" data-i18n="fallback">The clipboard isn't available here. Copy this text by hand:</p>
         <textarea id="fallbackText" readonly></textarea>
       </div>
     </div>
   </div>
 
   <section class="pages">
-    <h2>Wiki pages used</h2>
+    <h2 data-i18n="pages">Wiki pages used</h2>
     <ul>
       <li>[[chunking]]</li>
       <li>[[embeddings]]</li>
@@ -165,33 +181,69 @@ button.ghost:hover { color: var(--slate); border-color: var(--g300); }
 [
   {
     "id": 1, "type": "flashcard", "page": "chunking",
-    "q": "Why does the size of a chunk matter? What goes wrong if chunks are too big, and what if they are too small?",
-    "a": "<ul><li><strong>Too big</strong> (or whole documents): expensive, can overwhelm the model's token limits, and does not give the best results. Irrelevant information can also lead to inaccurate or unrelated answers.</li><li><strong>Too small</strong>: chunks lack enough context to answer the query, and relevant context spread across several chunks may not be captured.</li></ul>"
+    "en": {
+      "q": "Why does the size of a chunk matter? What goes wrong if chunks are too big, and what if they are too small?",
+      "a": "<ul><li><strong>Too big</strong> (or whole documents): expensive, can overwhelm the model's token limits, and does not give the best results. Irrelevant information can also lead to inaccurate or unrelated answers.</li><li><strong>Too small</strong>: chunks lack enough context to answer the query, and relevant context spread across several chunks may not be captured.</li></ul>"
+    },
+    "es": {
+      "q": "¿Por qué importa el tamaño de un chunk? ¿Qué falla si los chunks son demasiado grandes y qué si son demasiado pequeños?",
+      "a": "<ul><li><strong>Demasiado grandes</strong> (o documentos enteros): es caro, puede superar los límites de tokens del modelo y no da los mejores resultados. La información irrelevante también puede llevar a respuestas inexactas o sin relación.</li><li><strong>Demasiado pequeños</strong>: los chunks no tienen contexto suficiente para responder la consulta, y el contexto relevante repartido entre varios chunks puede no capturarse.</li></ul>"
+    }
   },
   {
     "id": 2, "type": "cloze", "page": "embeddings",
-    "q": "In semantic search, a vector is computed for each data object when it is inserted or updated, and for each query a vector is computed with the {{}} model used for the data.",
-    "a": "<p>The <strong>same</strong> model. Search quality depends crucially on the model; speed depends on the performance of the database.</p>"
+    "en": {
+      "q": "In semantic search, a vector is computed for each data object when it is inserted or updated, and for each query a vector is computed with the {{}} model used for the data.",
+      "a": "<p>The <strong>same</strong> model. Search quality depends crucially on the model; speed depends on the performance of the database.</p>"
+    },
+    "es": {
+      "q": "En la búsqueda semántica, se calcula un vector para cada objeto de datos cuando se inserta o se actualiza, y para cada consulta se calcula un vector con el {{}} modelo usado para los datos.",
+      "a": "<p>El <strong>mismo</strong> modelo. La calidad de la búsqueda depende de forma crucial del modelo; la velocidad depende del rendimiento de la base de datos.</p>"
+    }
   },
   {
     "id": 3, "type": "explain", "page": "embeddings",
-    "q": "In your own words: why would a keyword or synonym search for “wine for seafood” miss a wine described as “good with fish”, and why can an embedding-based search find it?",
-    "a": "<ul><li>Keyword or synonym search matches words, and the two descriptions don't share them.</li><li>Semantic search is a search by similarity of meaning: both texts are turned into vectors, and similar meaning means vectors that are close together, so the nearest-neighbor search finds the wine.</li></ul>"
+    "en": {
+      "q": "In your own words: why would a keyword or synonym search for “wine for seafood” miss a wine described as “good with fish”, and why can an embedding-based search find it?",
+      "a": "<ul><li>Keyword or synonym search matches words, and the two descriptions don't share them.</li><li>Semantic search is a search by similarity of meaning: both texts are turned into vectors, and similar meaning means vectors that are close together, so the nearest-neighbor search finds the wine.</li></ul>"
+    },
+    "es": {
+      "q": "Con tus propias palabras: ¿por qué una búsqueda por palabras clave o sinónimos de “vino para marisco” no encontraría un vino descrito como “bueno con pescado”, y por qué sí puede encontrarlo una búsqueda basada en embeddings?",
+      "a": "<ul><li>La búsqueda por palabras clave o sinónimos compara palabras, y las dos descripciones no comparten ninguna.</li><li>La búsqueda semántica es una búsqueda por similitud de significado: ambos textos se convierten en vectores, y significado similar quiere decir vectores cercanos entre sí, así que la búsqueda de vecinos más cercanos encuentra el vino.</li></ul>"
+    }
   },
   {
     "id": 4, "type": "compare", "page": "embeddings",
-    "q": "Word-level dense models (word2vec, GloVe) vs transformer models (BERT and successors): what kind of vector each produces, how they treat context, and one limit of each.",
-    "a": "<table><tr><th></th><th>word2vec / GloVe</th><th>Transformers (BERT, ELMo...)</th></tr><tr><td>Vectors</td><td>Dense, one per vocabulary word (word2vec typically 300 dimensions)</td><td>Contextual: every occurrence of a word has its own embedding</td></tr><tr><td>Context</td><td>Static, context-agnostic</td><td>Takes the entire input into account</td></tr><tr><td>Limit</td><td>Cannot represent polysemous or ambiguous words (&ldquo;run&rdquo;, &ldquo;set&rdquo;); word-level only</td><td>More compute (fine-tuning takes hours vs minutes) and more memory, which often limits input length</td></tr></table>"
+    "en": {
+      "q": "Word-level dense models (word2vec, GloVe) vs transformer models (BERT and successors): what kind of vector each produces, how they treat context, and one limit of each.",
+      "a": "<table><tr><th></th><th>word2vec / GloVe</th><th>Transformers (BERT, ELMo...)</th></tr><tr><td>Vectors</td><td>Dense, one per vocabulary word (word2vec typically 300 dimensions)</td><td>Contextual: every occurrence of a word has its own embedding</td></tr><tr><td>Context</td><td>Static, context-agnostic</td><td>Takes the entire input into account</td></tr><tr><td>Limit</td><td>Cannot represent polysemous or ambiguous words (&ldquo;run&rdquo;, &ldquo;set&rdquo;); word-level only</td><td>More compute (fine-tuning takes hours vs minutes) and more memory, which often limits input length</td></tr></table>"
+    },
+    "es": {
+      "q": "Modelos densos a nivel de palabra (word2vec, GloVe) frente a modelos transformer (BERT y sucesores): qué tipo de vector produce cada uno, cómo tratan el contexto y un límite de cada uno.",
+      "a": "<table><tr><th></th><th>word2vec / GloVe</th><th>Transformers (BERT, ELMo...)</th></tr><tr><td>Vectores</td><td>Densos, uno por cada palabra del vocabulario (word2vec suele usar 300 dimensiones)</td><td>Contextuales: cada aparición de una palabra tiene su propio embedding</td></tr><tr><td>Contexto</td><td>Estáticos, ajenos al contexto</td><td>Tienen en cuenta toda la entrada</td></tr><tr><td>Límite</td><td>No pueden representar palabras polisémicas o ambiguas (&ldquo;run&rdquo;, &ldquo;set&rdquo;); solo a nivel de palabra</td><td>Más cómputo (el ajuste fino tarda horas frente a minutos) y más memoria, lo que a menudo limita la longitud de la entrada</td></tr></table>"
+    }
   },
   {
     "id": 5, "type": "flashcard", "page": "chunking",
-    "q": "Which chunking approaches does the page suggest for each degree of document structure: structured (W-2 forms), semi-structured (invoices, web pages), inferred (laws, scripts) and unstructured (surveys, emails)?",
-    "a": "<table><tr><th>Structure</th><th>Typical approaches</th></tr><tr><td>Structured (fixed-format)</td><td>Prebuilt and custom models</td></tr><tr><td>Semi-structured</td><td>Document analysis models (custom models if no prebuilt one exists)</td></tr><tr><td>Inferred</td><td>Custom code, custom models</td></tr><tr><td>Unstructured</td><td>Sentence-based or fixed-size with overlap</td></tr></table><p>The degree of structure is a starting point, not a fixed rule: test each approach.</p>"
+    "en": {
+      "q": "Which chunking approaches does the page suggest for each degree of document structure: structured (W-2 forms), semi-structured (invoices, web pages), inferred (laws, scripts) and unstructured (surveys, emails)?",
+      "a": "<table><tr><th>Structure</th><th>Typical approaches</th></tr><tr><td>Structured (fixed-format)</td><td>Prebuilt and custom models</td></tr><tr><td>Semi-structured</td><td>Document analysis models (custom models if no prebuilt one exists)</td></tr><tr><td>Inferred</td><td>Custom code, custom models</td></tr><tr><td>Unstructured</td><td>Sentence-based or fixed-size with overlap</td></tr></table><p>The degree of structure is a starting point, not a fixed rule: test each approach.</p>"
+    },
+    "es": {
+      "q": "¿Qué enfoques de chunking sugiere la página para cada grado de estructura del documento: estructurado (formularios W-2), semiestructurado (facturas, páginas web), inferido (leyes, guiones) y no estructurado (encuestas, correos)?",
+      "a": "<table><tr><th>Estructura</th><th>Enfoques habituales</th></tr><tr><td>Estructurado (formato fijo)</td><td>Modelos prediseñados y personalizados</td></tr><tr><td>Semiestructurado</td><td>Modelos de análisis de documentos (modelos personalizados si no existe uno prediseñado)</td></tr><tr><td>Inferido</td><td>Código propio, modelos personalizados</td></tr><tr><td>No estructurado</td><td>Basado en oraciones o de tamaño fijo con solapamiento</td></tr></table><p>El grado de estructura es un punto de partida, no una regla fija: prueba cada enfoque.</p>"
+    }
   },
   {
     "id": 6, "type": "explain", "page": "embeddings",
-    "q": "In your own words: in RAG, how does the way documents are chunked affect what the embeddings represent? (The wiki marks this connection as its own inference.)",
-    "a": "<p>In RAG, what is embedded is a chunk, so the way documents are split determines what each vector represents.</p><p>The page notes that the embedding article doesn't state this connection explicitly; the chunking article mentions embeddings used for semantic chunking (grouping conceptually similar content across a document).</p>"
+    "en": {
+      "q": "In your own words: in RAG, how does the way documents are chunked affect what the embeddings represent? (The wiki marks this connection as its own inference.)",
+      "a": "<p>In RAG, what is embedded is a chunk, so the way documents are split determines what each vector represents.</p><p>The page notes that the embedding article doesn't state this connection explicitly; the chunking article mentions embeddings used for semantic chunking (grouping conceptually similar content across a document).</p>"
+    },
+    "es": {
+      "q": "Con tus propias palabras: en RAG, ¿cómo afecta la forma de dividir los documentos en chunks a lo que representan los embeddings? (La wiki marca esta conexión como inferencia propia.)",
+      "a": "<p>En RAG, lo que se convierte en embedding es un chunk, así que la forma de dividir los documentos determina lo que representa cada vector.</p><p>La página señala que el artículo sobre embeddings no establece esta conexión de forma explícita; el artículo sobre chunking menciona embeddings usados para el chunking semántico (agrupar contenido conceptualmente similar a lo largo de un documento).</p>"
+    }
   }
 ]
 </script>
@@ -199,22 +251,77 @@ button.ghost:hover { color: var(--slate); border-color: var(--g300); }
 <script>
 (function () {
   var SLUG = "chunking-and-embeddings";
-  var LABELS = { right: "I knew it", partial: "Partly", wrong: "I didn't know" };
-  var HINTS = {
-    flashcard: "Answer in your head, then reveal",
-    cloze: "Fill in the gaps",
-    explain: "Write it in your own words",
-    compare: "Compare them in your head, then reveal"
+  var I18N = {
+    en: {
+      label: "Quiz · Chunking and embeddings",
+      title: "Practice: <em>chunking and embeddings</em>",
+      lede: "How documents are split and how meaning becomes numbers. Answer first, then reveal and grade yourself honestly.",
+      done: "Done",
+      last: "That's the last card.",
+      copy: "Copy results",
+      remind: "Paste the results in the <strong>Claude Code chat</strong>, or the mentor learns nothing from this session.",
+      copied: "Copied to clipboard.",
+      fallback: "The clipboard isn't available here. Copy this text by hand:",
+      pages: "Wiki pages used",
+      right: "I knew it", partial: "Partly", wrong: "I didn't know",
+      show: "Show answer", skip: "Skip", next: "Next",
+      placeholder: "Your answer…",
+      source: "Source:",
+      answered: "answered",
+      forMentor: "for the mentor",
+      skipped: "skipped",
+      types: { flashcard: "flashcard", cloze: "cloze", explain: "explain", compare: "compare" },
+      hints: {
+        flashcard: "Answer in your head, then reveal",
+        cloze: "Fill in the gaps",
+        explain: "Write it in your own words",
+        compare: "Compare them in your head, then reveal"
+      }
+    },
+    es: {
+      label: "Quiz · Chunking y embeddings",
+      title: "Práctica: <em>chunking y embeddings</em>",
+      lede: "Cómo se dividen los documentos y cómo el significado se convierte en números. Responde primero, luego revela la respuesta y califícate con honestidad.",
+      done: "Terminado",
+      last: "Esa era la última tarjeta.",
+      copy: "Copiar resultados",
+      remind: "Pega los resultados en el <strong>chat de Claude Code</strong>, o el mentor no aprende nada de esta sesión.",
+      copied: "Copiado al portapapeles.",
+      fallback: "El portapapeles no está disponible aquí. Copia este texto a mano:",
+      pages: "Páginas de la wiki usadas",
+      right: "Lo sabía", partial: "Parcialmente", wrong: "No lo sabía",
+      show: "Mostrar respuesta", skip: "Omitir", next: "Siguiente",
+      placeholder: "Tu respuesta…",
+      source: "Fuente:",
+      answered: "respondidas",
+      forMentor: "para el mentor",
+      skipped: "omitida",
+      types: { flashcard: "tarjeta", cloze: "huecos", explain: "explicar", compare: "comparar" },
+      hints: {
+        flashcard: "Responde mentalmente y luego revela",
+        cloze: "Rellena los huecos",
+        explain: "Escríbelo con tus propias palabras",
+        compare: "Compáralos mentalmente y luego revela"
+      }
+    }
   };
   var cards = JSON.parse(document.getElementById("cards").textContent);
   var results = [];
   var i = 0;
   var copied = false;
+  var revealed = false;
+  var finished = false;
+  var lang = "en";
+  try {
+    var saved = localStorage.getItem("quiz-lang");
+    if (saved === "es" || saved === "en") lang = saved;
+  } catch (e) {}
 
   var cardEl = document.getElementById("card");
   var counterEl = document.getElementById("counter");
   var barEl = document.getElementById("bar");
 
+  function T() { return I18N[lang]; }
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
@@ -229,32 +336,38 @@ button.ghost:hover { color: var(--slate); border-color: var(--g300); }
     return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
   }
 
-  function render() {
-    var c = cards[i];
+  function render(saveState) {
+    var c = cards[i], t = T(), tx = c[lang];
     counterEl.textContent = (i + 1) + "/" + cards.length;
     barEl.style.width = (i / cards.length * 100) + "%";
 
     var q;
     if (c.type === "cloze") {
-      q = esc(c.q).replace(/\{\{\}\}/g, '<input type="text" class="gap" autocomplete="off" spellcheck="false">');
+      q = esc(tx.q).replace(/\{\{\}\}/g, '<input type="text" class="gap" autocomplete="off" spellcheck="false">');
     } else {
-      q = esc(c.q);
+      q = esc(tx.q);
     }
-    var html = '<div class="meta"><span class="type">' + c.type + '</span><span class="hint">' + HINTS[c.type] + '</span></div>' +
+    var html = '<div class="meta"><span class="type">' + esc(t.types[c.type]) + '</span><span class="hint">' + esc(t.hints[c.type]) + '</span></div>' +
       '<p class="q">' + q + '</p>';
-    if (c.type === "explain") html += '<textarea id="own" placeholder="Your answer…"></textarea>';
-    html += '<div class="answer hidden" id="ans">' + c.a +
-      '<div class="src">Source: <span>[[' + esc(c.page) + ']]</span></div></div>' +
+    if (c.type === "explain") html += '<textarea id="own" placeholder="' + esc(t.placeholder) + '"></textarea>';
+    html += '<div class="answer hidden" id="ans">' + tx.a +
+      '<div class="src">' + esc(t.source) + ' <span>[[' + esc(c.page) + ']]</span></div></div>' +
       '<div class="actions" id="act">' +
-      '<button class="primary" id="reveal">Show answer</button>' +
-      '<button class="ghost" id="skip">Skip</button></div>';
+      '<button class="primary" id="reveal">' + esc(t.show) + '</button>' +
+      '<button class="ghost" id="skip">' + esc(t.skip) + '</button></div>';
     cardEl.innerHTML = html;
 
+    if (saveState) {
+      var fields = cardEl.querySelectorAll("input, textarea");
+      Array.prototype.forEach.call(fields, function (el, k) { el.value = saveState.vals[k] || ""; });
+    }
+
     var first = cardEl.querySelector("input, textarea");
-    if (first) first.focus();
+    if (first && !saveState) first.focus();
 
     document.getElementById("reveal").onclick = reveal;
     document.getElementById("skip").onclick = function () { record({ result: "skipped" }); };
+    if (saveState && saveState.revealed) reveal();
   }
 
   function typed() {
@@ -269,24 +382,25 @@ button.ghost:hover { color: var(--slate); border-color: var(--g300); }
   }
 
   function reveal() {
-    var c = cards[i];
+    var c = cards[i], t = T();
+    revealed = true;
     var text = typed();
     Array.prototype.forEach.call(cardEl.querySelectorAll("input, textarea"), function (el) { el.readOnly = true; });
     document.getElementById("ans").classList.remove("hidden");
     var act = document.getElementById("act");
     if (c.type === "explain") {
-      act.innerHTML = '<button class="primary" id="next">Next</button>';
+      act.innerHTML = '<button class="primary" id="next">' + esc(t.next) + '</button>';
       document.getElementById("next").onclick = function () {
         record(text ? { answer: text } : { result: "skipped" });
       };
     } else {
       if (c.type === "cloze" && !text) {
-        act.innerHTML = '<button class="primary" id="next">Next</button>';
+        act.innerHTML = '<button class="primary" id="next">' + esc(t.next) + '</button>';
         document.getElementById("next").onclick = function () { record({ result: "skipped" }); };
         return;
       }
       act.innerHTML = ['right', 'partial', 'wrong'].map(function (r) {
-        return '<button class="' + r + '" data-r="' + r + '">' + LABELS[r] + '</button>';
+        return '<button class="' + r + '" data-r="' + r + '">' + esc(t[r]) + '</button>';
       }).join("");
       Array.prototype.forEach.call(act.querySelectorAll("button"), function (b) {
         b.onclick = function () {
@@ -301,9 +415,11 @@ button.ghost:hover { color: var(--slate); border-color: var(--g300); }
   function record(o) {
     results[i] = o;
     i++;
+    revealed = false;
     if (i < cards.length) render(); else finish();
   }
 
+  // Copied format: always English keywords, whatever the interface language.
   function line(c, r) {
     var parts = [c.id, c.type, "[[" + c.page + "]]"];
     if (r.result) parts.push(r.result);
@@ -317,17 +433,23 @@ button.ghost:hover { color: var(--slate); border-color: var(--g300); }
     return out.join("\n");
   }
 
-  function finish() {
-    document.getElementById("quiz").classList.add("hidden");
-    document.getElementById("done").classList.remove("hidden");
+  function renderDone() {
+    var t = T();
     var answered = results.filter(function (r) { return r && r.result !== "skipped"; }).length;
-    document.getElementById("doneCount").textContent = answered + "/" + cards.length + " answered";
+    document.getElementById("doneCount").textContent = answered + "/" + cards.length + " " + t.answered;
     document.getElementById("summary").innerHTML = cards.map(function (c, k) {
       var r = results[k];
-      var tag = r.result ? (LABELS[r.result] || r.result) : "for the mentor";
-      return '<li><span class="n">' + String(k + 1).padStart(2, "0") + '</span><span>' + esc(c.type) +
+      var tag = r.result ? (r.result === "skipped" ? t.skipped : t[r.result]) : t.forMentor;
+      return '<li><span class="n">' + String(k + 1).padStart(2, "0") + '</span><span>' + esc(t.types[c.type]) +
         ' · [[' + esc(c.page) + ']]</span><span class="r">' + esc(tag) + '</span></li>';
     }).join("");
+  }
+
+  function finish() {
+    finished = true;
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("done").classList.remove("hidden");
+    renderDone();
     document.getElementById("copyBtn").focus();
   }
 
@@ -354,10 +476,41 @@ button.ghost:hover { color: var(--slate); border-color: var(--g300); }
     }
   };
 
+  function applyLang(initial) {
+    var t = T();
+    document.documentElement.lang = lang;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
+      el.textContent = t[el.getAttribute("data-i18n")];
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-html]"), function (el) {
+      el.innerHTML = t[el.getAttribute("data-i18n-html")];
+    });
+    Array.prototype.forEach.call(document.querySelectorAll(".langs button"), function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+    document.title = t.label;
+    if (initial) return;
+    if (finished) {
+      renderDone();
+    } else {
+      var vals = Array.prototype.map.call(cardEl.querySelectorAll("input, textarea"), function (el) { return el.value; });
+      render({ vals: vals, revealed: revealed });
+    }
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll(".langs button"), function (b) {
+    b.onclick = function () {
+      lang = b.getAttribute("data-lang");
+      try { localStorage.setItem("quiz-lang", lang); } catch (e) {}
+      applyLang(false);
+    };
+  });
+
   window.addEventListener("beforeunload", function (e) {
     if (!copied) { e.preventDefault(); e.returnValue = ""; }
   });
 
+  applyLang(true);
   render();
 })();
 </script>
