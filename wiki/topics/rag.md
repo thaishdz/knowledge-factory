@@ -10,7 +10,7 @@ updated: 2026-12-03
 
 # RAG
 
-RAG (Retrieval-Augmented Generation) splits documents into chunks ([[chunking]]), indexes them as embeddings and, on every query, retrieves the most similar chunks for the LLM to synthesize. It is the default starting point, and it is stateless unless engineered otherwise.
+RAG (Retrieval-Augmented Generation) splits documents into chunks ([[chunking]]), indexes them as [[embeddings]] and, on every query, retrieves the most similar chunks for the LLM to synthesize. It is the default starting point, and it is stateless unless engineered otherwise.
 
 ## Content
 
@@ -43,6 +43,7 @@ Query rewriting, feedback loops, cached answers, hybrid search (BM25 + vector), 
 
 ## Related
 - [[chunking]]
+- [[embeddings]]
 - [[rag-vs-agent-memory-vs-llm-wiki]]
 - [[reasoning-placement]]
 - [[agent-memory]]

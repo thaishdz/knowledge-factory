@@ -10,6 +10,7 @@ Catalog of the wiki's public pages. Maintained by the agents (see `AGENTS.md`).
 ## Topics
 - [[agent-memory]] — Two-phase system that gives continuity and personalization across sessions
 - [[chunking]] — Breaking documents into chunks for RAG: approaches, document structure and economics
+- [[embeddings]] — Numeric vectors that capture the meaning of data, how they are created and used for similarity search
 - [[knowledge-factory]] — System that collects, curates and maintains knowledge for agents through flags and a curator
 - [[llm-wiki]] — Pattern that compiles sources into linked markdown pages at ingest time
 - [[rag]] — Retrieval of chunks by similarity, with synthesis at query time

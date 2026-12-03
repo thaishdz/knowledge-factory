@@ -32,7 +32,7 @@ The source says several approaches can be combined, and rates engineering effort
 |---|---|---|---|
 | Fixed-size with overlap | Splits by a fixed number of characters or tokens, with overlap between chunks; chunks can span several sentences | Low / Low | Unstructured text (surveys, forum posts, reviews, emails, notes) |
 | Sentence-based | Chunks made of complete sentences; the fallback when nothing else fits; a chunk may miss the full context of an idea | Low / Low | Unstructured prose (feedback, novels, essays) |
-| Semantic | Uses embeddings to group conceptually similar content across a document; needs complex custom logic | High / High | Documents with topical overlap across sections (financial, healthcare) |
+| Semantic | Uses [[embeddings]] to group conceptually similar content across a document; needs complex custom logic | High / High | Documents with topical overlap across sections (financial, healthcare) |
 | Custom code | Parses with custom code (for example regular expressions) when the structure is known or can be inferred | Medium / Low | Semi-structured documents with inferable structure (patents, papers, policies, scripts) |
 | Language model augmentation | A language model writes text representations of images or summaries of tables, which become chunks; often combined with other approaches | Medium / High | Images, tables, meeting or podcast transcripts |
 | Document layout analysis | OCR plus deep learning models extract structure (headers, tables, figures) and text; you still write code against the resulting model | Medium / Medium | Semi-structured documents (news articles, web pages, resumes) |
@@ -74,6 +74,7 @@ Any approach may fit any document type (sentence-based for structured documents,
 
 ## Related
 - [[rag]]
+- [[embeddings]]
 
 ## Sources
 - `raw/articles/rag-chunking-phase.md` (link-only, see `raw/SOURCES.md`)
