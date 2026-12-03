@@ -192,6 +192,14 @@ its content or exact layout. The mentor's flashcards use the same style.
 - Embedded videos: inside a card, 16:9, rounded corners.
 - No dark mode, loud gradients or emoji icons.
 
+## Quiz cleanup
+
+On the main session's request after a quiz grading: `rm learner/quiz.md`
+(`git rm` if tracked); the HTML in `learner/cards/` stays. With
+`private_content: committed`, also commit the `learner/` changes the grading
+left (never the excluded `trace/`, `profile.md`, `review.md`) as
+`chore(learner): record <slug> quiz grading`. Otherwise no commit.
+
 ## Commits
 
 - Before each commit, `git status`. Only this task's files go in: the

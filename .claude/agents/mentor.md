@@ -75,7 +75,8 @@ learner/ updated ◄── mentor grades ◄── the human pastes "QUIZ RESULT
    a flag about the page, never the human.
 4. If the same question or gap appears at least twice, propose a `wiki/qa/`
    page.
-5. Delete `learner/quiz.md` (the HTML stays) and report: grading, next
+5. You can't delete files: leave `learner/quiz.md` and report that it is
+   ready to remove (the curator does it; the HTML stays), plus grading, next
    review dates, one line on what changed in the profile.
 
 ## Roadmap

@@ -92,7 +92,7 @@ processes flags and updates this repo.
 
 | | Tutor | Auditor | Curator | Mentor | Archivist | Main session |
 |---|---|---|---|---|---|---|
-| Runs on | Any question | `lint` | `curate`; approved plans (ingest, artifact, video, qa page, reset end) | `quiz`, `review`, `roadmap`, `next` | Sources entering `raw/` | Every human input |
+| Runs on | Any question | `lint` | `curate`; approved plans (ingest, artifact, video, qa page, reset end); quiz cleanup after grading | `quiz`, `review`, `roadmap`, `next` | Sources entering `raw/` | Every human input |
 | Writes to | `flags/open/`, `learner/trace/` | `flags/open/` | `wiki/`, `artifacts/`, `index.md`, `videos.md`, `flags/`; framework files for `procedure` flags; `wiki.config.md` at reset | `learner/`, `flags/open/` | `raw/` copies and moves, `SOURCES.md`, `.git/info/exclude` | `flags/open/` (procedure) |
 | Commits | No | No | Yes | No | Yes | No |
 | Model | Sonnet | Sonnet | Sonnet | Sonnet | Haiku | Session's |
@@ -143,7 +143,7 @@ flags and due reviews in plain words.
 | A topic to learn, or material (file, folder, course) | Study | Main session orchestrating the rest | below |
 | Wants their own wiki, or to clear the sample | Reset | Main session + curator | below |
 | A question about what they're learning | Query | Tutor | `tutor.md` |
-| A pasted `QUIZ RESULTS` block | Quiz grading | Mentor | `mentor.md` |
+| A pasted `QUIZ RESULTS` block | Quiz grading | Mentor, then curator (cleanup) | `mentor.md`, `curator.md` |
 | A video link, with or without its article | Video | Main session + curator | below |
 | Asks to be quizzed, or what's due | Quiz / review | Mentor | `mentor.md` |
 | Asks for a study plan, or what to learn next | Roadmap | Mentor | `mentor.md` |
