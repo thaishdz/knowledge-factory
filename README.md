@@ -42,6 +42,8 @@ The rules every agent follows are in [`AGENTS.md`](AGENTS.md).
 
 Your learning data (`learner/`), private answers (`wiki/qa/`) and the flags
 stay on your machine: they are in `.gitignore` and never committed.
+On a personal branch you can set `private_content: committed` in
+`wiki.config.md` to commit them too (the repo then must be yours to share).
 
 ## License
 
