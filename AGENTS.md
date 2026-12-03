@@ -208,7 +208,7 @@ Only on explicit request, never part of Study.
 
 1. Run `.claude/scripts/reset-wiki.sh --dry-run`, show what goes (none:
    stop); ask `content_language`, `mixing`, `artifact_languages`,
-   `section_titles`, `flashcard_labels` and one confirmation in the same message.
+   `section_titles`, `flashcard_labels`, `private_content` and one confirmation in the same message.
 2. Run the script (the only thing allowed to delete from `raw/`): it removes
    the paths in `sample-content.txt`, empties `index.md`, `videos.md`,
    `SOURCES.md`, refuses on a dirty `git status`, spares `learner/`, `flags/`,
@@ -224,6 +224,12 @@ Only on explicit request, never part of Study.
   `User-Agent`; if one is required, stop and ask.
 - Nothing from `learner/`, `wiki/qa/` or `artifacts/` leaves the machine
   (searches, commits, flashcards, flags); never `git add -f` it.
+- `private_content: committed` (a personal branch) overrides every "never
+  committed / stays on the machine" rule in this file and the agent files:
+  `learner/`, `flags/`, `wiki/qa/` and `artifacts/` are committed too, by the
+  agent that commits at the end of a task (the curator also takes the
+  `learner/` and `flags/` changes left by tutor/mentor; the main session may
+  ask it to). Link-only sources and `.claude/user-prefs.json` never go in git.
 
 ## Commits
 
