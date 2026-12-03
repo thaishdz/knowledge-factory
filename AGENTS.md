@@ -12,7 +12,7 @@ raw/            Sources; root = inbox (articles/ papers/ repos/ assets/); SOURCE
 wiki/           entities/ topics/ comparisons/ timelines/ assets/ (SVG); qa/ (private)
 artifacts/      Visual HTML summaries generated from the wiki
 flags/          open/ closed/ TEMPLATE.md. Private: only TEMPLATE.md tracked
-learner/        trace/YYYY-MM.md, profile.md, review.md, quiz.md, cards/. Private
+learner/        trace/YYYY-MM.md, profile.md, review.md, roadmap.md, quiz.md, cards/. Private
 .claude/        agents/ hooks/ scripts/ (reset) commands/ (/wiki-help) user-prefs.json
 wiki.config.md  Repo settings        index.md  Page catalog      videos.md  Videos
 CLAUDE.md       Only imports this file       README.md  Human onboarding
@@ -89,7 +89,7 @@ processes flags and updates this repo.
 
 | | Tutor | Auditor | Curator | Mentor | Archivist | Main session |
 |---|---|---|---|---|---|---|
-| Runs on | Any question | `lint` | `curate`; approved plans (ingest, artifact, video, qa page, reset end) | `quiz`, `review` | Sources entering `raw/` | Every human input |
+| Runs on | Any question | `lint` | `curate`; approved plans (ingest, artifact, video, qa page, reset end) | `quiz`, `review`, `roadmap`, `next` | Sources entering `raw/` | Every human input |
 | Writes to | `flags/open/`, `learner/trace/` | `flags/open/` | `wiki/`, `artifacts/`, `index.md`, `videos.md`, `flags/`; framework files for `procedure` flags; `wiki.config.md` at reset | `learner/`, `flags/open/` | `raw/` copies and moves, `SOURCES.md`, `.git/info/exclude` | `flags/open/` (procedure) |
 | Commits | No | No | Yes | No | Yes | No |
 | Model | Sonnet | Sonnet | Sonnet | Sonnet | Haiku | Session's |
@@ -143,6 +143,7 @@ flags and due reviews in plain words.
 | A pasted `QUIZ RESULTS` block | Quiz grading | Mentor | `mentor.md` |
 | A video link, with or without its article | Video | Main session + curator | below |
 | Asks to be quizzed, or what's due | Quiz / review | Mentor | `mentor.md` |
+| Asks for a study plan, or what to learn next | Roadmap | Mentor | `mentor.md` |
 | Asks for a visual summary of a topic | Artifact | Main session + curator | below; `curator.md` |
 | Asks to add one specific source from `raw/` | Ingest | Main session + archivist + curator | below; `archivist.md`, `curator.md` |
 | Asks to check the wiki | Lint, then Curate | Auditor, curator | `auditor.md`, `curator.md` |
@@ -161,6 +162,8 @@ blocks the whole topic.
    ask the human to save them); `Explore` finds sources with no ingest commit
    and what the wiki covers. Nothing: name the source needed, stop.
 2. Plan: sources (category, link-only?), pages, artifact, quiz size, gaps.
+   If `learner/roadmap.md` exists, check the topic against it and say whether
+   it fits the goal or is a detour.
 3. Build, per source: archivist files, records, commits; curator (plan mode)
    writes and commits the ingest; main session reviews.
 4. Check: auditor `lint`, then curator on its flags; `needs-source` and
