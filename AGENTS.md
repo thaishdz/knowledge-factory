@@ -230,7 +230,7 @@ Only on explicit request, never part of Study.
   agent that commits at the end of a task (the curator also takes the
   `learner/` and `flags/` changes left by tutor/mentor; the main session may
   ask it to). Link-only sources, `.claude/user-prefs.json`, `learner/trace/`
-  (the human's questions) and `learner/profile.md` never go in git.
+  (the human's questions), `learner/profile.md` and `learner/review.md` never go in git.
 
 ## Commits
 
