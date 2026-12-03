@@ -10,3 +10,5 @@ flags/open/*
 !flags/open/.gitkeep
 flags/closed/*
 !flags/closed/.gitkeep
+artifacts/*
+!artifacts/.gitkeep

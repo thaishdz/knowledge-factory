@@ -90,7 +90,7 @@ procedure is below ("Ingest", "Artifact", "Video") or, for a reset, in
   content, you only write the config, check links and commit).
   Don't touch `flags/`.
 - After the checks, commit, following "Commits"
-  below: `docs(wiki): ingest …`, `docs(artifacts): …`, `docs(videos): …`, `docs(wiki): reset sample content`. A `wiki/qa/` page is private: no commit.
+  below: `docs(wiki): ingest …`, `docs(videos): …`, `docs(wiki): reset sample content`. A `wiki/qa/` page or an artifact is private: no commit.
   The main session reviews your commit and may send you fixes.
 
 Before finishing, run these checks over the files you touched and fix what
@@ -126,8 +126,7 @@ source: take no claims from it. Add it under the article's block in
 `artifacts/<topic-in-kebab-case>.html` (overwrite if it exists): an HTML
 page that summarizes a topic visually, generated only from the approved
 wiki pages and regenerable at any time. It's not a source or a wiki page.
-Add it to the "Artifacts" section of `index.md` and commit
-(`docs(artifacts): add visual summary for <topic>`).
+It is private (gitignored): no index entry, no commit, never `git add -f`.
 
 ### Artifact rules
 

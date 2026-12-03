@@ -46,5 +46,5 @@ stay on your machine: they are in `.gitignore` and never committed.
 ## License
 
 - Framework (schema, agents, hooks, commands, docs): [MIT](LICENSE).
-- Sample wiki content (`wiki/`, `artifacts/`, `docs/`): [CC BY 4.0](LICENSE-content).
+- Sample wiki content (`wiki/`, `docs/`): [CC BY 4.0](LICENSE-content).
 - Sources in `raw/` keep their own licenses, listed in `raw/SOURCES.md`.
