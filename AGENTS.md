@@ -39,8 +39,9 @@ CLAUDE.md       Only imports this file       README.md  Human onboarding
 - Documentation, tags, commands, commits: English. Wiki content (pages,
   `index.md`, flags, `learner/`, flashcards): `content_language`
   (`mixing` allows English section titles and set phrases).
-- Artifacts open in `content_language` and add a language switch for every
-  language in `artifact_languages` (`wiki.config.md`); nothing else changes.
+- Artifacts and flashcards open in `content_language` and add a language
+  switch for every language in `artifact_languages` (`wiki.config.md`);
+  `learner/quiz.md` and the copied `QUIZ RESULTS` format don't change.
 - Conversation language is separate: asked once with a menu, remembered,
   passed to subagents (default for them: `content_language`). A first-run
   welcome and onboarding menu show while the sample content exists.

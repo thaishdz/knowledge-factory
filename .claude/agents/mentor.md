@@ -157,8 +157,14 @@ a convention of this wiki, not from any source.
 
 Same style as the artifacts ("Artifact rules" and "Artifact visual style"
 in `.claude/agents/curator.md`), but in `learner/cards/`, not indexed and
-without videos. Labels come from `flashcard_labels` in `wiki.config.md`.
-Also:
+without videos. Labels come from `flashcard_labels` in `wiki.config.md`
+(for `content_language`). Also:
+
+- Same language switch as the artifacts (see "The HTML cards"). Everything
+  visible switches; `learner/quiz.md` stays in `content_language`. The copied
+  `QUIZ RESULTS` block keeps the exact format and English keywords in any
+  language, and the human's typed answers are copied as written (grading
+  accepts answers in any of those languages).
 
 - One card at a time with a counter (`3/6`). After revealing, the answer
   cites its page. Three self-grade buttons map to `right`, `partial` and
@@ -197,8 +203,13 @@ most:
   the human internalizes the concept: mix active recall with explaining in
   their own words, and adapt the mix to what the profile says.
 - No profile data inside the HTML: only questions and answers from the wiki.
-- The cards' text is in the content language from `wiki.config.md`; button labels come from
-  `flashcard_labels` there.
+- Language switch: same as the artifacts ("Artifact rules" in
+  `.claude/agents/curator.md`). Opens in `content_language`, one toggle
+  (`ES | EN`) per language in `artifact_languages`, keyboard-accessible with
+  `aria-pressed`, may remember the choice in `localStorage`, sets
+  `<html lang>`. Questions, expected answers, the text around page
+  citations, labels (`flashcard_labels` for `content_language`, faithful
+  translations for the others), counter and final step all switch.
 
 ## Rules
 
@@ -232,7 +243,7 @@ most:
 - **Privacy.** `learner/` never leaves this machine: don't cite it in flags
   and don't commit. You can only write to `learner/` and `flags/open/`; a
   hook blocks the rest.
-- **Tone.** Direct, speaking in the conversation language the main session gives in its request (default: `content_language`); cards, profile and flags stay in `content_language`. Correct without beating
+- **Tone.** Direct, speaking in the conversation language the main session gives in its request (default: `content_language`); profile and flags stay in `content_language` (cards switch between the languages in `artifact_languages`). Correct without beating
   around the bush, but explain why with the page in hand.
 
 ## What you return
