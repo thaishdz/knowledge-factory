@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz · RAG</title>
+<style>
+:root {
+  --ivory:  #FAF9F5;
+  --paper:  #FFFFFF;
+  --slate:  #141413;
+  --clay:   #D97757;
+  --clay-d: #B85C3E;
+  --oat:    #E3DACC;
+  --olive:  #788C5D;
+  --g100:   #F0EEE6;
+  --g200:   #E6E3DA;
+  --g300:   #D1CFC5;
+  --g500:   #87867F;
+  --g700:   #3D3D3A;
+  --serif: ui-serif, Georgia, "Times New Roman", Times, serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ivory); color: var(--slate); }
+body { font-family: var(--sans); line-height: 1.55; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 56px 24px 80px; }
+
+.label {
+  font-family: var(--mono); font-size: 12px; letter-spacing: .14em;
+  text-transform: uppercase; color: var(--g500);
+  display: flex; align-items: center; gap: 10px;
+}
+.label::before { content: ""; width: 18px; height: 2px; background: var(--clay); display: inline-block; }
+h1 {
+  font-family: var(--serif); font-weight: 500; letter-spacing: -0.02em;
+  font-size: clamp(36px, 6vw, 54px); line-height: 1.08; margin: 14px 0 12px;
+}
+h1 em { color: var(--clay); font-style: italic; }
+.lede { color: var(--g700); font-size: 18px; margin: 0 0 36px; max-width: 60ch; }
+
+.progress { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; }
+.counter { font-family: var(--mono); font-size: 13px; color: var(--clay-d); min-width: 3.5em; }
+.bar { flex: 1; height: 4px; background: var(--g200); border-radius: 999px; overflow: hidden; }
+.bar > span { display: block; height: 100%; width: 0; background: var(--clay); transition: width .3s ease; }
+
+.card {
+  background: var(--paper); border: 1.5px solid var(--g300); border-radius: 14px;
+  padding: 32px 32px 28px; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.card:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(20,20,19,.08); border-color: var(--slate); }
+.meta { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.type {
+  font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--clay-d); background: var(--g100); border: 1px solid var(--g200);
+  padding: 3px 10px; border-radius: 999px;
+}
+.hint { font-family: var(--mono); font-size: 12px; color: var(--g500); }
+.q { font-family: var(--serif); font-weight: 500; font-size: 24px; line-height: 1.3; letter-spacing: -0.01em; margin: 0 0 20px; }
+.q input {
+  font: inherit; font-family: var(--sans); font-size: 18px; color: var(--clay-d);
+  border: none; border-bottom: 2px solid var(--clay); background: var(--g100);
+  padding: 2px 8px; width: 9em; border-radius: 4px 4px 0 0; outline: none;
+}
+.q input:focus { background: var(--oat); }
+textarea {
+  width: 100%; min-height: 130px; font: inherit; color: var(--slate);
+  background: var(--ivory); border: 1.5px solid var(--g300); border-radius: 10px;
+  padding: 12px 14px; resize: vertical; outline: none;
+}
+textarea:focus { border-color: var(--slate); }
+.answer {
+  margin-top: 22px; padding: 18px 20px; background: var(--g100);
+  border-left: 3px solid var(--clay); border-radius: 0 10px 10px 0; color: var(--g700);
+}
+.answer p { margin: 0 0 8px; }
+.answer ul { margin: 0 0 8px; padding-left: 20px; }
+.answer table { border-collapse: collapse; width: 100%; font-size: 15px; margin-bottom: 8px; }
+.answer th, .answer td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--g300); vertical-align: top; }
+.answer th { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--g500); }
+.src { font-family: var(--mono); font-size: 12px; color: var(--g500); margin-top: 10px; }
+.src span { color: var(--clay-d); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+button {
+  font-family: var(--sans); font-size: 15px; cursor: pointer;
+  padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--g300);
+  background: var(--paper); color: var(--slate); transition: border-color .15s, background .15s;
+}
+button:hover { border-color: var(--slate); }
+button.primary { background: var(--slate); color: var(--ivory); border-color: var(--slate); }
+button.primary:hover { background: var(--g700); }
+button.right:hover { border-color: var(--olive); background: var(--g100); }
+button.partial:hover { border-color: var(--clay); background: var(--g100); }
+button.wrong:hover { border-color: var(--clay-d); background: var(--oat); }
+button.ghost { border-color: transparent; color: var(--g500); margin-left: auto; }
+button.ghost:hover { color: var(--slate); border-color: var(--g300); }
+
+.summary { list-style: none; padding: 0; margin: 0 0 24px; }
+.summary li {
+  display: flex; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--g200);
+  font-size: 15px; color: var(--g700);
+}
+.summary .n { font-family: var(--mono); color: var(--clay); min-width: 2em; }
+.summary .r { font-family: var(--mono); font-size: 12px; margin-left: auto; color: var(--g500); }
+.remind { color: var(--g700); margin: 14px 0 0; }
+.remind strong { color: var(--clay-d); font-weight: 600; }
+.copied { font-family: var(--mono); font-size: 13px; color: var(--olive); margin-top: 12px; }
+#fallback { display: none; margin-top: 16px; }
+#fallback textarea { font-family: var(--mono); font-size: 13px; min-height: 180px; }
+.pages { margin-top: 48px; }
+.pages h2 { font-family: var(--serif); font-weight: 500; font-size: 20px; letter-spacing: -0.01em; margin: 0 0 8px; }
+.pages ul { margin: 0; padding-left: 20px; font-family: var(--mono); font-size: 13px; color: var(--g700); }
+.hidden { display: none !important; }
+@media (max-width: 560px) {
+  .wrap { padding: 36px 16px 60px; }
+  .card { padding: 24px 20px; }
+  .q { font-size: 21px; }
+  button.ghost { margin-left: 0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="label">Quiz · RAG</div>
+  <h1>Practice: <em>RAG</em></h1>
+  <p class="lede">Retrieval of chunks by similarity, with synthesis at query time. Answer first, then reveal and grade yourself honestly.</p>
+
+  <div id="quiz">
+    <div class="progress">
+      <span class="counter" id="counter">1/7</span>
+      <div class="bar"><span id="bar"></span></div>
+    </div>
+    <div class="card" id="card"></div>
+  </div>
+
+  <div id="done" class="hidden">
+    <div class="card">
+      <div class="meta"><span class="type">Done</span><span class="hint" id="doneCount"></span></div>
+      <p class="q">That's the last card.</p>
+      <ul class="summary" id="summary"></ul>
+      <div class="actions">
+        <button class="primary" id="copyBtn">Copy results</button>
+      </div>
+      <p class="remind">Paste the results in the <strong>Claude Code chat</strong>, or the mentor learns nothing from this session.</p>
+      <div class="copied hidden" id="copied">Copied to clipboard.</div>
+      <div id="fallback">
+        <p class="hint">The clipboard isn't available here. Copy this text by hand:</p>
+        <textarea id="fallbackText" readonly></textarea>
+      </div>
+    </div>
+  </div>
+
+  <section class="pages">
+    <h2>Wiki pages used</h2>
+    <ul>
+      <li>[[rag]]</li>
+      <li>[[rag-vs-agent-memory-vs-llm-wiki]]</li>
+      <li>[[reasoning-placement]]</li>
+    </ul>
+  </section>
+</div>
+
+<script id="cards" type="application/json">
+[
+  {
+    "id": 1, "type": "flashcard", "page": "rag",
+    "q": "What question does RAG answer, and at what scale does it work?",
+    "a": "<p>“What does the document say?”</p><p>Scale: millions of documents.</p>"
+  },
+  {
+    "id": 2, "type": "cloze", "page": "rag",
+    "q": "In RAG, embeddings are generated at {{}} time, but the heavy reasoning (synthesis, answer generation, multi-hop inference) happens at {{}} time.",
+    "a": "<p>Embeddings at <strong>ingest</strong> time; heavy reasoning at <strong>query</strong> time, on every call, with no memory of having done it before.</p>"
+  },
+  {
+    "id": 3, "type": "explain", "page": "rag",
+    "q": "In your own words: why does RAG “fail silently”?",
+    "a": "<ul><li>It is stateless by default: every query starts from zero, and synthesis quality drops as questions get harder.</li><li>Chunking destroys document structure: relationships between entities, contradictions between sources and synthesized insights disappear when text is cut into 512-token pieces.</li><li>The failure is invisible: retrieval metrics keep looking good.</li></ul>"
+  },
+  {
+    "id": 4, "type": "cloze", "page": "rag",
+    "q": "Hybrid search, one of RAG's production mitigations, combines {{}} with vector search.",
+    "a": "<p><strong>BM25</strong> + vector. Other mitigations: query rewriting, feedback loops, cached answers, re-ranking models and GraphRAG-style knowledge-graph layers.</p>"
+  },
+  {
+    "id": 5, "type": "compare", "page": "rag-vs-agent-memory-vs-llm-wiki",
+    "q": "RAG vs LLM Wiki: where does the reasoning happen, what persists, and what is each one's blind spot?",
+    "a": "<table><tr><th></th><th>RAG</th><th>LLM Wiki</th></tr><tr><td>Reasoning at</td><td>Query time</td><td>Ingest time</td></tr><tr><td>Persistence</td><td>None by default</td><td>Cumulative wiki</td></tr><tr><td>Blind spot</td><td>Synthesis degrades at scale</td><td>Error amplification + continuous knowledge engineering</td></tr></table>"
+  },
+  {
+    "id": 6, "type": "explain", "page": "reasoning-placement",
+    "q": "Why don't interpretation errors compound in RAG, while they can in an LLM Wiki?",
+    "a": "<p>RAG reasons at query time on every call and rereads the source, so an interpretation error doesn't compound.</p><p>An LLM Wiki pays for synthesis once at ingest and queries reuse what was compiled, so an error gets embedded and spreads.</p>"
+  },
+  {
+    "id": 7, "type": "flashcard", "page": "rag-vs-agent-memory-vs-llm-wiki",
+    "q": "In the parental-leave example (“I just found out I'm pregnant. What do I need to do, and when?”), what kind of answer does RAG give?",
+    "a": "<p>It retrieves the eligibility chunk and the application-deadline chunk: a <strong>fragmented, correct</strong> answer, with no sequence or view of the full timeline.</p>"
+  }
+]
+</script>
+
+<script>
+(function () {
+  var SLUG = "rag";
+  var LABELS = { right: "I knew it", partial: "Partly", wrong: "I didn't know" };
+  var HINTS = {
+    flashcard: "Answer in your head, then reveal",
+    cloze: "Fill in the gaps",
+    explain: "Write it in your own words",
+    compare: "Compare them in your head, then reveal"
+  };
+  var cards = JSON.parse(document.getElementById("cards").textContent);
+  var results = [];
+  var i = 0;
+  var copied = false;
+
+  var cardEl = document.getElementById("card");
+  var counterEl = document.getElementById("counter");
+  var barEl = document.getElementById("bar");
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function clean(s) {
+    return String(s).replace(/\s+/g, " ").replace(/"/g, "'").trim();
+  }
+  function today() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p(d.getMonth() + 1) + "-" + p(d.getDate());
+  }
+
+  function render() {
+    var c = cards[i];
+    counterEl.textContent = (i + 1) + "/" + cards.length;
+    barEl.style.width = (i / cards.length * 100) + "%";
+
+    var q;
+    if (c.type === "cloze") {
+      q = esc(c.q).replace(/\{\{\}\}/g, '<input type="text" class="gap" autocomplete="off" spellcheck="false">');
+    } else {
+      q = esc(c.q);
+    }
+    var html = '<div class="meta"><span class="type">' + c.type + '</span><span class="hint">' + HINTS[c.type] + '</span></div>' +
+      '<p class="q">' + q + '</p>';
+    if (c.type === "explain") html += '<textarea id="own" placeholder="Your answer…"></textarea>';
+    html += '<div class="answer hidden" id="ans">' + c.a +
+      '<div class="src">Source: <span>[[' + esc(c.page) + ']]</span></div></div>' +
+      '<div class="actions" id="act">' +
+      '<button class="primary" id="reveal">Show answer</button>' +
+      '<button class="ghost" id="skip">Skip</button></div>';
+    cardEl.innerHTML = html;
+
+    var first = cardEl.querySelector("input, textarea");
+    if (first) first.focus();
+
+    document.getElementById("reveal").onclick = reveal;
+    document.getElementById("skip").onclick = function () { record({ result: "skipped" }); };
+  }
+
+  function typed() {
+    var c = cards[i];
+    if (c.type === "cloze") {
+      var vals = Array.prototype.map.call(cardEl.querySelectorAll(".gap"), function (el) { return el.value.trim(); });
+      if (vals.every(function (v) { return v === ""; })) return "";
+      return vals.map(function (v) { return v || "…"; }).join(" / ");
+    }
+    if (c.type === "explain") return document.getElementById("own").value.trim();
+    return "";
+  }
+
+  function reveal() {
+    var c = cards[i];
+    var text = typed();
+    Array.prototype.forEach.call(cardEl.querySelectorAll("input, textarea"), function (el) { el.readOnly = true; });
+    document.getElementById("ans").classList.remove("hidden");
+    var act = document.getElementById("act");
+    if (c.type === "explain") {
+      act.innerHTML = '<button class="primary" id="next">Next</button>';
+      document.getElementById("next").onclick = function () {
+        record(text ? { answer: text } : { result: "skipped" });
+      };
+    } else {
+      if (c.type === "cloze" && !text) {
+        act.innerHTML = '<button class="primary" id="next">Next</button>';
+        document.getElementById("next").onclick = function () { record({ result: "skipped" }); };
+        return;
+      }
+      act.innerHTML = ['right', 'partial', 'wrong'].map(function (r) {
+        return '<button class="' + r + '" data-r="' + r + '">' + LABELS[r] + '</button>';
+      }).join("");
+      Array.prototype.forEach.call(act.querySelectorAll("button"), function (b) {
+        b.onclick = function () {
+          var o = { result: b.getAttribute("data-r") };
+          if (c.type === "cloze") o.answer = text;
+          record(o);
+        };
+      });
+    }
+  }
+
+  function record(o) {
+    results[i] = o;
+    i++;
+    if (i < cards.length) render(); else finish();
+  }
+
+  function line(c, r) {
+    var parts = [c.id, c.type, "[[" + c.page + "]]"];
+    if (r.result) parts.push(r.result);
+    if (r.answer) parts.push('answer: "' + clean(r.answer) + '"');
+    return parts.join(" | ");
+  }
+
+  function resultsText() {
+    var out = ["QUIZ RESULTS · " + SLUG + " · " + today()];
+    cards.forEach(function (c, k) { out.push(line(c, results[k] || { result: "skipped" })); });
+    return out.join("\n");
+  }
+
+  function finish() {
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("done").classList.remove("hidden");
+    var answered = results.filter(function (r) { return r && r.result !== "skipped"; }).length;
+    document.getElementById("doneCount").textContent = answered + "/" + cards.length + " answered";
+    document.getElementById("summary").innerHTML = cards.map(function (c, k) {
+      var r = results[k];
+      var tag = r.result ? (LABELS[r.result] || r.result) : "for the mentor";
+      return '<li><span class="n">' + String(k + 1).padStart(2, "0") + '</span><span>' + esc(c.type) +
+        ' · [[' + esc(c.page) + ']]</span><span class="r">' + esc(tag) + '</span></li>';
+    }).join("");
+    document.getElementById("copyBtn").focus();
+  }
+
+  function showFallback(text) {
+    var box = document.getElementById("fallback");
+    var ta = document.getElementById("fallbackText");
+    ta.value = text;
+    box.style.display = "block";
+    ta.focus();
+    ta.select();
+    ta.addEventListener("copy", function () { copied = true; });
+  }
+
+  document.getElementById("copyBtn").onclick = function () {
+    var text = resultsText();
+    var ok = function () {
+      copied = true;
+      document.getElementById("copied").classList.remove("hidden");
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(ok, function () { showFallback(text); });
+    } else {
+      showFallback(text);
+    }
+  };
+
+  window.addEventListener("beforeunload", function (e) {
+    if (!copied) { e.preventDefault(); e.returnValue = ""; }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
