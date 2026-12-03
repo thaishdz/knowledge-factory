@@ -229,7 +229,8 @@ Only on explicit request, never part of Study.
   `learner/`, `flags/`, `wiki/qa/` and `artifacts/` are committed too, by the
   agent that commits at the end of a task (the curator also takes the
   `learner/` and `flags/` changes left by tutor/mentor; the main session may
-  ask it to). Link-only sources and `.claude/user-prefs.json` never go in git.
+  ask it to). Link-only sources, `.claude/user-prefs.json`, `learner/trace/`
+  (the human's questions) and `learner/profile.md` never go in git.
 
 ## Commits
 
