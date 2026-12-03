@@ -40,6 +40,7 @@ run the agents myself.
 | Any question | Answered only from the wiki, citing the pages. If something's missing, I note the gap |
 | The `QUIZ RESULTS` you copied from the cards | Graded; your next reviews are scheduled |
 | "Quiz me on X", "what's due today?" | New flashcards |
+| "Make me a study plan for X", "what's next?" | A step-by-step plan toward your goal, with where you are and what comes next |
 | A video link | Saved under the article it goes with |
 | "Check the wiki" | Reviewed for errors; I fix what the sources allow |
 | "I want to start my own wiki", "clear the sample content" | I show you what the template's sample content is, ask you for the language and titles, and after your yes I empty the wiki |
