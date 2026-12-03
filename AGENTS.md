@@ -37,8 +37,10 @@ CLAUDE.md       Only imports this file       README.md  Human onboarding
 ## Language and local preferences
 
 - Documentation, tags, commands, commits: English. Wiki content (pages,
-  `index.md`, flags, `learner/`, artifacts, flashcards): `content_language`
+  `index.md`, flags, `learner/`, flashcards): `content_language`
   (`mixing` allows English section titles and set phrases).
+- Artifacts open in `content_language` and add a language switch for every
+  language in `artifact_languages` (`wiki.config.md`); nothing else changes.
 - Conversation language is separate: asked once with a menu, remembered,
   passed to subagents (default for them: `content_language`). A first-run
   welcome and onboarding menu show while the sample content exists.
@@ -204,8 +206,8 @@ indexes and commits (rules in `curator.md`); main session reviews.
 Only on explicit request, never part of Study.
 
 1. Run `.claude/scripts/reset-wiki.sh --dry-run`, show what goes (none:
-   stop); ask `content_language`, `mixing`, `section_titles`,
-   `flashcard_labels` and one confirmation in the same message.
+   stop); ask `content_language`, `mixing`, `artifact_languages`,
+   `section_titles`, `flashcard_labels` and one confirmation in the same message.
 2. Run the script (the only thing allowed to delete from `raw/`): it removes
    the paths in `sample-content.txt`, empties `index.md`, `videos.md`,
    `SOURCES.md`, refuses on a dirty `git status`, spares `learner/`, `flags/`,

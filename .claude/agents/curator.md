@@ -141,7 +141,15 @@ Add it to the "Artifacts" section of `index.md` and commit
   regular link below; other sites, link only.
 - End with a list of the wiki pages used. No generation date or other
   timestamp: git keeps it.
-- Same language conventions as pages.
+- Same language conventions as pages, plus a language switch: a small
+  toggle in the page header labelled with language codes (e.g. `ES | EN`),
+  one per language in `artifact_languages`, keyboard-accessible, with
+  `aria-pressed`. It opens in `content_language`, may remember the choice in
+  `localStorage` and sets `<html lang>`. Every visible string (headings,
+  body, labels, SVG text, interactive UI text, notes, questions) exists in
+  each language; translations are faithful to the wiki-derived text and add
+  nothing. Wiki page names in the "pages used" list stay as they are. Still
+  one file, no external requests.
 
 ### Artifact visual style
 
