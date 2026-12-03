@@ -1,0 +1,13 @@
+---
+type: procedure
+page: ""
+raised_by: main
+raised: 2026-11-25
+status: closed
+suggestion: "Fix the first-run onboarding, which doesn't work in a fresh copy. (1) Claude never speaks first, so a SessionStart additionalContext is invisible until the human writes, and the hook consumes the marker at startup. Change: session-flags.sh, while sample content exists and .claude/.onboarded is absent, adds a visible `systemMessage` (shown in the terminal at startup) with a short welcome in English: what this repo is (a wiki that agents build from your sources; you only write in plain words) and 'Write anything to start (e.g. hello): I'll show you the sample or help you start your own wiki.' It keeps the onboarding instruction in additionalContext but does NOT create the marker. If there are also pending flags, combine both in systemMessage. (2) New UserPromptSubmit hook .claude/hooks/onboarding.sh (registered in .claude/settings.json): if sample content exists and the marker is absent, output additionalContext with the onboarding instruction (in this reply, after asking the conversation language if not asked yet, welcome in a few lines and offer: explore the sample first, e.g. a question about RAG or a quiz, or start your own wiki = Reset) and only then create .claude/.onboarded. Otherwise output nothing. Must be fast and never fail (exit 0, valid JSON or no output). (3) The onboarding instruction must work in the first reply even if the first message is a slash command like /wiki-help. (4) .claude/commands/wiki-help.md: the flags listing uses a glob that fails in zsh with 'no matches found' when flags/open has no .md files; replace it with a glob-free command such as `grep -rH --include='*.md' '^status:' flags/open 2>/dev/null || true` (adjust allowed-tools if needed) and check the other listings are glob-free. (5) Update AGENTS.md (Roles hook bullet, Structure tree hooks line) to describe the welcome correctly. Test in a fresh clone (git clone into a temp dir): run both hooks with jq, check marker only appears after the UserPromptSubmit hook, and run the wiki-help listing commands with zsh -c when flags/open is empty. Commits: chore(config) for .claude/, docs(schema) for AGENTS.md."
+resolution: "Startup welcome via systemMessage, onboarding moved to a UserPromptSubmit hook that creates the marker, wiki-help listing made glob-free; tested in a fresh clone."
+---
+The first-run onboarding doesn't reach the human in a fresh copy: the
+welcome only exists as hidden session context (the assistant never speaks
+first), the marker is consumed at startup so it never comes back, and
+`/wiki-help` errors under zsh when `flags/open/` has no flags.
