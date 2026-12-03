@@ -5,12 +5,12 @@ tags: [rag, retrieval, vector-search]
 sources:
   - raw/articles/RAG vs. Agent Memory vs. LLM Wiki_ A Practical Comparison.md
 created: 2026-11-24
-updated: 2026-11-24
+updated: 2026-12-03
 ---
 
 # RAG
 
-RAG (Retrieval-Augmented Generation) splits documents into chunks, indexes them as embeddings and, on every query, retrieves the most similar chunks for the LLM to synthesize. It is the default starting point, and it is stateless unless engineered otherwise.
+RAG (Retrieval-Augmented Generation) splits documents into chunks ([[chunking]]), indexes them as embeddings and, on every query, retrieves the most similar chunks for the LLM to synthesize. It is the default starting point, and it is stateless unless engineered otherwise.
 
 ## Content
 
@@ -42,6 +42,7 @@ Query rewriting, feedback loops, cached answers, hybrid search (BM25 + vector), 
 - It doesn't explain how GraphRAG is implemented or how far it solves multi-hop questions.
 
 ## Related
+- [[chunking]]
 - [[rag-vs-agent-memory-vs-llm-wiki]]
 - [[reasoning-placement]]
 - [[agent-memory]]
