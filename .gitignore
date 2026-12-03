@@ -2,3 +2,5 @@
 .obsidian/
 .claude/settings.local.json
 .claude/user-prefs.json
+learner/trace/
+learner/profile.md
