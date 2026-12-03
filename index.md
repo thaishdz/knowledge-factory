@@ -25,4 +25,4 @@ Catalog of the wiki's public pages. Maintained by the agents (see `AGENTS.md`).
 Private: pages in `wiki/qa/` are not listed here and never committed.
 
 ## Artifacts
-- `artifacts/chunking-and-embeddings.html` — Interactive visual summary: RAG pipeline, chunking playground, embeddings map, self-check questions and a video
+Private: artifacts in `artifacts/` are not listed here and never committed.

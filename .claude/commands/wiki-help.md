@@ -51,5 +51,5 @@ run the agents myself.
 - Waiting for your approval → I'll show the proposal; say yes or no.
 - Needs a source → add one to `raw/` (or hand it to me) and tell me.
 
-Your profile, quiz cards, saved answers and flags stay on your machine and
+Your profile, quiz cards, saved answers, artifacts and flags stay on your machine and
 never go into git. Full rules in `AGENTS.md`.

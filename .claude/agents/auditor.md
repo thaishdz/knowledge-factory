@@ -32,13 +32,12 @@ this file and `AGENTS.md` disagree, `AGENTS.md` wins.
      (`wiki/qa/` is never indexed); public pages linking to `wiki/qa/`
    - Pages without `sources`; sources missing from `raw/SOURCES.md`
    - `videos.md` entries whose article no longer exists
-   - Artifacts whose pages have an `updated` later than the artifact's last
-     commit (`git log -1 --format=%cs -- artifacts/<topic>.html`)
+   - Artifacts (private, untracked, not indexed) older than their pages'
+     `updated` (file modification date of `artifacts/<topic>.html`)
 2. For each finding, raise a flag of the matching type:
    - `contradiction`: between pages, or between a page and its source.
-   - `stale`: a claim superseded by a newer source; an artifact whose last
-     commit (`git log -1 --format=%cs -- <file>`) is earlier than the
-     `updated` of one of its pages.
+   - `stale`: a claim superseded by a newer source; an artifact whose
+     file modification date is earlier than the `updated` of one of its pages.
    - `broken-link`: a wikilink with no page.
    - `orphan`: a page with no incoming links (except those in `wiki/qa/`);
      an SVG in `wiki/assets/` that no page embeds.

@@ -10,7 +10,7 @@ your own file in `.claude/agents/` (detailed procedures). This file wins.
 ```
 raw/            Sources; root = inbox (articles/ papers/ repos/ assets/); SOURCES.md
 wiki/           entities/ topics/ comparisons/ timelines/ assets/ (SVG); qa/ (private)
-artifacts/      Visual HTML summaries generated from the wiki
+artifacts/      Visual HTML summaries generated from the wiki. Private
 flags/          open/ closed/ TEMPLATE.md. Private: only TEMPLATE.md tracked
 learner/        trace/YYYY-MM.md, profile.md, review.md, roadmap.md, quiz.md, cards/. Private
 .claude/        agents/ hooks/ scripts/ (reset) commands/ (/wiki-help) user-prefs.json
@@ -76,8 +76,8 @@ A 2–3 sentence summary.
 ## <sources>
 ```
 
-- `index.md`: by type, alphabetical, `- [[page]] — description`; artifacts
-  under "Artifacts" as ``- `artifacts/rag.html` — description``; no `wiki/qa/`.
+- `index.md`: by type, alphabetical, `- [[page]] — description`; no `wiki/qa/`
+  and no artifacts (private).
 - `videos.md`: per article, alphabetical by path: `## raw/articles/file.md`,
   then `- [Title](https://...) — channel, duration` (duration optional).
 - `wiki/qa/` pages (`type: qa`): never committed or indexed, not linked from
@@ -170,7 +170,7 @@ blocks the whole topic.
    writes and commits the ingest; main session reviews.
 4. Check: auditor `lint`, then curator on its flags; `needs-source` and
    `needs-review` are listed, not blocking.
-5. Material: curator commits the artifact if planned; mentor builds the quiz;
+5. Material: curator writes the artifact if planned (no commit); mentor builds the quiz;
    the main session opens the cards.
 6. Report: pages, commits, gaps and the source to fill them, pending
    decisions, unforeseen items, remote images needing Obsidian.
@@ -198,8 +198,9 @@ never invent; duration only if given. Curator adds it and commits.
 ### Artifact
 
 `artifact <topic>`: read `index.md` and the topic's pages (not covered: say
-so, stop); state pages and sections, wait for approval; curator writes,
-indexes and commits (rules in `curator.md`); main session reviews.
+so, stop); state pages and sections, wait for approval; curator writes
+it, no index entry, no commit (rules in `curator.md`); main session checks the
+file instead of a commit.
 
 ### Reset
 
@@ -221,8 +222,8 @@ Only on explicit request, never part of Study.
 - Never send the human's email to external services (`User-Agent`, `mailto=`,
   forms, searches) or write it in pages or commits; use a generic
   `User-Agent`; if one is required, stop and ask.
-- Nothing from `learner/` or `wiki/qa/` leaves the machine (searches,
-  commits, artifacts, flashcards, flags); never `git add -f` it.
+- Nothing from `learner/`, `wiki/qa/` or `artifacts/` leaves the machine
+  (searches, commits, flashcards, flags); never `git add -f` it.
 
 ## Commits
 
@@ -239,8 +240,8 @@ reviews and never commits.
 | Case | Example |
 |---|---|
 | Source / Ingest | `docs(raw): add karpathy llm wiki gist` / `docs(wiki): ingest karpathy llm wiki gist` |
-| Video / Artifact | `docs(videos): add suggested video for <article>` / `docs(artifacts): add visual summary for rag` |
+| Video | `docs(videos): add suggested video for <article>` |
 | Flag fixed | `fix(wiki): resolve missing flag on embeddings` |
 | Schema / README / config | `docs(schema): …` / `docs(readme): …` / `chore(config): …` |
 | Reset | `docs(wiki): reset sample content` |
-| Flag closed or parked, qa answer | No commit (private) |
+| Flag closed or parked, qa answer, artifact | No commit (private) |
