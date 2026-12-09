@@ -41,6 +41,8 @@ run the agents myself.
 | The `QUIZ RESULTS` you copied from the cards | Graded; your next reviews are scheduled |
 | "Quiz me on X", "what's due today?" | New flashcards |
 | "Make me a study plan for X", "what's next?" | A step-by-step plan toward your goal, with where you are and what comes next |
+| "Make a visual summary of X" | After you approve the pages it uses, an HTML summary in `artifacts/` |
+| "Add this source from `raw/`" | Filed and recorded, I show you a summary to approve, then I write the pages |
 | A video link | Saved under the article it goes with |
 | "Check the wiki" | Reviewed for errors; I fix what the sources allow |
 | "I want to start my own wiki", "clear the sample content" | I show you what the template's sample content is, ask you for the language and titles, and after your yes I empty the wiki |
@@ -51,5 +53,8 @@ run the agents myself.
 - Waiting for your approval → I'll show the proposal; say yes or no.
 - Needs a source → add one to `raw/` (or hand it to me) and tell me.
 
-Your profile, quiz cards, saved answers, artifacts and flags stay on your machine and
-never go into git. Full rules in `AGENTS.md`.
+Your learner data, saved answers, artifacts and flags stay on your machine and
+out of git, unless `wiki.config.md` sets `private_content: committed` (a
+personal branch): then they are committed too. Never in git, in either mode:
+`learner/trace/`, `learner/profile.md`, `learner/review.md`, link-only sources
+and `.claude/user-prefs.json`. Full rules in `AGENTS.md`.
